@@ -129,7 +129,7 @@ donde cada icono permite en las últimas versiones de OsmAnd cargar la ruta (aqu
 
 aquí es donde elige entre los íconos **impuestos** por OsmAnd y disponibles [aquí](https://github.com/osmandapp/OsmAnd-resources/tree/master/icons/svg)
 
-#polígono
+# polígono
 
 nada especial si has gestionado bien tu "orden" (polígono en línea o punto en el centro del polígono)
 
@@ -152,7 +152,7 @@ aquí el "agua" sale a la superficie
 
 **ATENCIÓN** no use "**color_0**" como relleno (heredado de shader), el polígono será invisible en OpenGL.
 
-#línea
+# línea
 
 nada especial si ha gestionado bien su "pedido" (polígono en línea)<br>
 
