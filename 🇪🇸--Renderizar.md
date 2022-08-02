@@ -161,6 +161,4 @@ cada línea puede tener además de los atributos "color" un atributo "shadowColo
 cada línea puede tener varios atributos de "color" (color, color_0, color_1, etc.) es necesario definir cada vez su "ancho de trazo" según el mismo principio de numeración, que permite definir una línea varias veces, como en el caso de los puentes por ejemplo donde "color" es el color de la carretera y "color_1" el color de la carretera cuando se trata de un puente.<br>
 los colores se superponen entre sí según su índice (0 debajo de 1 debajo de 2, etc.)
 
-hay muchas limitaciones relacionadas con el motor de renderizado (openGL en iOS, java en Android)
-
-a la definición de periféricos y niveles de zoom, a veces es bastante complejo obtener el renderizado deseado y hay que "hacer trampa".
+hay muchas limitaciones relacionadas con el motor de renderizado (openGL en iOS, java en Android) a la definición de periféricos y niveles de zoom, a veces es bastante complejo obtener el renderizado deseado y hay que "hacer trampa".
