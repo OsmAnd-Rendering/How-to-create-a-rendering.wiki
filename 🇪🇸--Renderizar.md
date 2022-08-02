@@ -7,9 +7,9 @@ los menús opcionales, por ejemplo:
 ```
 o "marcado" debe llamarse cada vez que desee que se oculten los siguientes elementos
 ```
-<!-- marcas peatonales -->
-<cambiar marcado="falso" >
-`<case minzoom="12" tag="network_iwn" value="" color="#ffddaa" shadowColor="#99ffddaa" strokeWidth="0.1:1" />
+		<!-- balisages pedestre -->
+		<switch  balisage="false" >
+			`<case minzoom="12" tag="network_iwn" value="" color="#ffddaa" shadowColor="#99ffddaa"  strokeWidth="0.1:1" />
 ```
 este "interruptor" aparecerá en el menú "ocultar" de las opciones de estilo.<br>
 <br>
