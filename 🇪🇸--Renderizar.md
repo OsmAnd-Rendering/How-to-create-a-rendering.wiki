@@ -2,8 +2,8 @@
 ### propiedad "genérica"
 los menús opcionales, por ejemplo:
 ```
-<!-- agregar cricri eliminar marcado -->
-<renderingProperty attr="marcado" nombre="ocultar marcado" descripción="ocultar marcado" tipo="booleano" valoresposibles="" categoría="ocultar"/>
+	<!-- ajout cricri enlève balisages -->
+	<renderingProperty attr="balisage" name="cacher balisages" description="cacher balisages" type="boolean" possibleValues="" category="hide"/>
 ```
 o "marcado" debe llamarse cada vez que desee que se oculten los siguientes elementos
 ```
@@ -20,18 +20,18 @@ entonces la definición de
 que se puede reutilizar a voluntad para reemplazar un valor siempre que coloque $ antes de_su_nombre, <br>
 por ejemplo el color de los caminos
 ```
-<renderingAttribute name="trackColor">
-<caso attrColorValue="#996600"/>
-</renderingAttribute>
+	<renderingAttribute name="trackColor">
+		<case attrColorValue="#996600"/>
+	</renderingAttribute>
 ```
 cada vez que queramos usar esta variable (aquí un color hexadecimal RGB) pondremos $trackcolor en lugar de #RGB
 ```
-<!-- manejable -->
-<cambiar>
-<caso adicional="superficie=guijarro" />
-<caso adicional="suavidad=muy_malo" />
-<case adicional="tracktype=grade3" />
-<aplicar minzoom="12" color_5="$trackColor" >
+				<!-- carrossable -->
+				<switch >
+					<case additional="surface=pebblestone" />
+					<case additional="smoothness=very_bad" />
+					<case additional="tracktype=grade3" />
+					<apply minzoom="12" color_5="$trackColor" >
 ```
 el interés es solo tener que modificar la variable para que se actualice en todo el resto del estilo.
 
@@ -39,14 +39,14 @@ el interés es solo tener que modificar la variable para que se actualice en tod
 define el contenido del bloque "Tipo de carretera" en los "Detalles" del cálculo de la ruta<br>
 <b>ADVERTENCIA</b> puede fallar iOS con `attrStringValue` diferente de los que se usan de forma predeterminada (los detalles vendrán después de la prueba)
 ```
-<case tag="highway" value="track" attrColorValue="$trackColor" attrStringValue="highway_class_track"/><!-- Pista traducida-->
-<case tag="highway" value="ruta" attrColorValue="#ff0000" attrStringValue="highway_class_path"/><!-- ruta traducida-->
-<case tag="highway" value="peatonal" attrColorValue="#ff0000" attrStringValue="highway_class_path"/>
-<case tag="highway" value="footway" attrColorValue="#ff0000" attrStringValue="highway_class_path"/>
-<case tag="highway" value="bridleway" attrColorValue="#ff0000" attrStringValue="highway_class_bridleway"/>
-<case tag="highway" value="pasos" attrColorValue="#ff0000" attrStringValue="highway_class_steps"/>
-<case tag="highway" value="carril bici" attrColorValue="#ff0000" attrStringValue="autopista_clase_carril bici"/>
-</renderingAttribute>
+		<case tag="highway" value="track" attrColorValue="$trackColor" attrStringValue="highway_class_track"/><!-- traduit Piste-->
+		<case tag="highway" value="path" attrColorValue="#ff0000" attrStringValue="highway_class_path"/><!-- traduit chemin-->
+		<case tag="highway" value="pedestrian" attrColorValue="#ff0000" attrStringValue="highway_class_path"/>
+		<case tag="highway" value="footway"  attrColorValue="#ff0000" attrStringValue="highway_class_path"/>
+		<case tag="highway" value="bridleway" attrColorValue="#ff0000" attrStringValue="highway_class_bridleway"/>
+		<case tag="highway" value="steps" attrColorValue="#ff0000" attrStringValue="highway_class_steps"/>
+		<case tag="highway" value="cycleway" attrColorValue="#ff0000" attrStringValue="highway_class_cycleway"/>
+	</renderingAttribute>
 ```
 ![type_any](https://user-images.githubusercontent.com/83398215/181505221-f3637398-8b5b-4e5b-8397-706fc4fce725.png)
 
@@ -54,19 +54,19 @@ define el contenido del bloque "Tipo de carretera" en los "Detalles" del cálcul
 define el contenido del bloque "Dureza de la superficie" en los "Detalles" del cálculo de la ruta<br>
 sin limitaciones, puedes organizarlo/nombrarlo como quieras
 ```
-<renderingAttribute name="routeInfo_tracktype"> <!-- dureza de la superficie-->
-<case tag="autopista" value="servicio" attrColorValue="$trackColor" attrStringValue="conducir"/>
-<case adicional="tracktype=grade1" attrColorValue="$trackColor" attrStringValue="driveable"/>
-<case adicional="tracktype=grade2" attrColorValue="$trackColor" attrStringValue="driveable"/>
-<case adicional="tracktype=grade3" attrColorValue="$trackColor" attrStringValue="coarse driveable"/>
-<case adicional="tracktype=grade4" attrColorValue="$trackColor_2" attrStringValue="conducible dependiendo del clima"/>
-<case adicional="tracktype=grade5" attrColorValue="$trackColor_2" attrStringValue="suelo desnudo"/>
-<case tag="highway" value="track" attrColorValue="$trackColor_2" attrStringValue="ruta no especificada"/>
-<case tag="autopista" valor="ruta" attrColorValue="#ff0000" attrStringValue="ruta"/>
-<case tag="highway" value="footway" attrColorValue="#ff0000" attrStringValue="sendero"/>
-<case tag="highway" value="bridleway" attrColorValue="#ff0000" attrStringValue="puente"/>
-<case tag="autopista" valor="pasos" attrColorValue="#ff0000" attrStringValue="escalera"/>
-<case tag="highway" value="carril bici" attrColorValue="#ff0000" attrStringValue="carril bici"/>
+	<renderingAttribute name="routeInfo_tracktype"> <!-- dureté de la surface-->
+		<case tag="highway" value="service" attrColorValue="$trackColor" attrStringValue="carrossable"/>
+		<case additional="tracktype=grade1" attrColorValue="$trackColor" attrStringValue="carrossable"/>
+		<case additional="tracktype=grade2" attrColorValue="$trackColor" attrStringValue="carrossable"/>
+		<case additional="tracktype=grade3" attrColorValue="$trackColor" attrStringValue="carrossable grossier"/>
+		<case additional="tracktype=grade4" attrColorValue="$trackColor_2" attrStringValue="carrossable selon météo"/>
+		<case additional="tracktype=grade5" attrColorValue="$trackColor_2" attrStringValue="sol nu"/>
+		<case tag="highway" value="track" attrColorValue="$trackColor_2" attrStringValue="chemin non précisé"/>
+		<case tag="highway" value="path" attrColorValue="#ff0000" attrStringValue="sentier"/>
+		<case tag="highway" value="footway" attrColorValue="#ff0000" attrStringValue="sentier"/>
+		<case tag="highway" value="bridleway" attrColorValue="#ff0000" attrStringValue="cavalier"/>
+		<case tag="highway" value="steps" attrColorValue="#ff0000" attrStringValue="escalier"/>
+		<case tag="highway" value="cycleway" attrColorValue="#ff0000" attrStringValue="piste cyclable"/>
 ```
 ![dureza](https://user-images.githubusercontent.com/83398215/181505973-219481e1-b97f-4ec7-9932-d6a79329b9e7.png)
 
@@ -87,8 +87,8 @@ convertir polígono a línea (sin relleno)<br>
 aquí los polígonos de los parques nacionales sin rellenar porque ya están llenos por el atributo "reserva natural" que permite la transparencia<br>
 su contorno convertido en "línea" será utilizable en el renderizado y para recuperar el texto que se mostrará a través del punto creado
 ```
-<case tag="límite" value="national_park" order="2" ignorePolygonArea="true"/>
-<case tag="límite" value="área_protegida" order="1" ignorePolygonArea="true"/>
+		<case tag="boundary" value="national_park" order="2" ignorePolygonArea="true"/>
+		<case tag="boundary" value="protected_area" order="1"  ignorePolygonArea="true"/>
 ```
 
 vea mis comentarios en el archivo para el "texto en la ruta"<br>
@@ -104,16 +104,16 @@ aquí es donde se administran los íconos a lo largo de las marcas, por ejemplo,
 
 por ejemplo los iconos de rutas de mountain bike
 ```
-<!-- Icono de MTB -->
-<cambiar lessDetailed="false" markup="false" minzoom="14" textOnPath="false" textSize="0" textOrder="169" >
-<case tag="ruta_mtb" value="" nameTag="nombre"/>
-<caso etiqueta="ruta_mtb" valor="" />
-<aplicar icono="osmc_blue_bicycle" textShield="osmc_blue_circle_bg">
-<case maxzoom="14" IntersectionMargin="60" textMinDistance="450"/>
-<case minzoom="15" IntersectionMargin="30" textMinDistance="300"/>
-</aplicar>
-<apply_if nightMode="true" icon="osmc_blue_bicycle" textShield="osmc_blue_circle_bg" textMinDistance="130"/>
-</cambiar>
+		<!-- MTB icon -->
+		<switch lessDetailed="false" balisage="false" minzoom="14" textOnPath="false" textSize="0" textOrder="169"  >
+				<case tag="route_mtb" value=""  nameTag="name"/>
+				<case tag="route_mtb" value=""  />
+				<apply icon="osmc_blue_bicycle" textShield="osmc_blue_circle_bg">
+					<case maxzoom="14"  intersectionMargin="60" textMinDistance="450"/>
+					<case minzoom="15"  intersectionMargin="30" textMinDistance="300"/>
+				</apply>
+				<apply_if nightMode="true" icon="osmc_blue_bicycle" textShield="osmc_blue_circle_bg" textMinDistance="130"/>
+		</switch>
 ```
 con configuraciones que administran la cantidad de símbolos que se muestran (textMinDistance e intersecciónMargin que repele o suprime otro texto cercano)<br>
 aquí 2 configuraciones dependiendo del zoom para la cantidad de símbolos que se muestran (estas configuraciones requieren muchas pruebas en diferentes resoluciones de dispositivos para ser satisfactorias)
@@ -134,18 +134,19 @@ aquí es donde elige entre los íconos **impuestos** por OsmAnd y disponibles [a
 nada especial si has gestionado bien tu "orden" (polígono en línea o punto en el centro del polígono)
 
 aquí el "agua" sale a la superficie
+
 ```
-<!-- agua -->
-<cambiar color="#7ad1ed">
-<cambiar>
-<case minzoom="1" tag="valor natural"="costa"/>
-<case minzoom="10" tag="valor natural"="agua"/>
-<case minzoom="10" tag="uso del suelo" value="tanque"/>
-<case minzoom="10" tag="uso del suelo" value="salt_pond"/>
-<case minzoom="12" tag="vía fluvial" value="orilla del río"/>
-<case minzoom="14" tag="landuse" value="cuenca"/>
-<aplicar color_2="#90c0ff" strokeWidth_2="1:1"/>
-</cambiar>
+		<!-- water -->
+		<switch color="#7ad1ed">
+			<switch>
+				<case minzoom="1" tag="natural" value="coastline"/>
+				<case minzoom="10" tag="natural" value="water"/>
+				<case minzoom="10" tag="landuse" value="reservoir"/>
+				<case minzoom="10" tag="landuse" value="salt_pond"/>
+				<case minzoom="12" tag="waterway" value="riverbank"/>
+				<case minzoom="14" tag="landuse" value="basin"/>
+				<apply color_2="#90c0ff" strokeWidth_2="1:1"/>
+			</switch>
 ```
 "color" es el color de relleno<br>
 "color_2" es el color del contorno al que debes asociar obligatoriamente un "strokeWidth_2" para definir su grosor
