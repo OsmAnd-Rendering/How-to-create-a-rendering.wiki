@@ -83,4 +83,47 @@ here for "big trail"
 <select value="0.1" t="highway" v="motorway"/>
 <select value="0.1" t="highway" v="motorway_link"/>
 <select value="0.15" t="highway" v="trunk"/>
-<select value="0.15" t="highway" v="t
+<select value="0.15" t="highway" v="trunk_link"/>
+<select value="0.15" t="highway" v="primary"/>
+<select value="0.15" t="highway" v="primary_link"/>
+<select value="0.2" t="highway" v="secondary"/>
+<select value="0.2" t="highway" v="secondary_link"/>
+<select value="0.25" t="highway" v="tertiary"/>
+<select value="0.25" t="highway" v="tertiary_link"/>
+<select value="0.3" t="highway" v="unclassified"/>
+<select value="0.3" t="highway" v="road"/>
+<select value="0.3" t="highway" v="service"/>
+<select value="0.3" t="highway" v="residential"/>
+<select value="0.1" t="highway" v="living_street"/>
+
+<select value="0.1" t="ford" v="yes"/>
+<select value="0.05" t="surface" v="mud"/>
+<select value="0.05" t="surface" v="grass"/>
+<select value="0.05" t="surface" v="sand"/>
+<select value="0.1" t="surface" v="dirt"/>
+<select value="0.1" t="surface" v="earth"/>
+<select value="0.1" t="surface" v="unpaved"/>
+<select value="0.1" t="surface" v="ground"/>
+<select value="0.1" t="tracktype" v="grade5"/>
+<select value="0.2" t="tracktype" v="grade4"/>
+<select value="2.8" t="surface" v="compacted"/>
+<select value="2.8" t="surface" v="gravel"/>
+<select value="2.8" t="surface" v="pebblestone"/>
+<select value="2.8" t="surface" v="paved"/>
+<select value="2.8" t="surface" v="paving_stones"/>
+<select value="2.8" t="tracktype" v="grade3"/>
+<select value="3" t="surface" v="fine_gravel"/>
+<select value="3" t="surface" v="asphalt"/>
+<select value="3" t="surface" v="concrete"/>
+<select value="3" t="tracktype" v="grade2"/>
+<select value="3" t="tracktype" v="grade1"/>
+<select value="0.1" t="highway" v="track"/><!--paths without tags-->
+```
+the whole hierarchy is defined here the "**grade1**" have the highest number when a secondary road at "**0.2**"<br>
+interspersed are the "**if**" in relation to the options proposed in the guidance options of the profile (according to what they modify, the order is important otherwise the values ​​will not be applied, they apply a times in the order in which the tag is chosen (a path which is both mud and grade1 which is inconsistent but often present in osm will be processed only once with the first tag called, here I advise you to put "mud" for mud first ^^)
+
+## the "obstacle" block
+prohibits or penalizes according to elements present in osm and listed in the block
+
+## the "penalty_transition" block
+not of interest for our use (see doc in OsmAnd's routing.xml file)
