@@ -119,11 +119,11 @@ aquí para "gran sendero"
 <select value="3" t="tracktype" v="grade1"/>
 <select value="0.1" t="highway" v="track"/><!--paths without tags-->
 ```
-toute la hiérarchie est définie ici les "**grade1**" ont le chiffre le plus élevé quand une route secondaire à "**0.2**"<br>
-intercalés en trouve les "**if**" en relación con las opciones propuestas dans les options de guidage du profil (selon ce qu'elles modifient, l'ordre est important sinon les valeurs ne seront pas appliquées, elles s'appliquent une fois dans l'ordre ou le tag est choisi (un chemin qui est à la fois boue et grade1 ce qui est incohérent mais souvent présent dans osm sera traité une seule fois avec le premier tag appelé, ici je vous conseille de mettre "mud" verter boue en premier ^^)
+toda la jerarquía se define aquí el "**grade1**" tiene el número más alto cuando una carretera secundaria en "**0.2**"<br>
+se intercalan los "**si**" en relación a las opciones propuestas en las opciones de orientación del perfil (según lo que modifiquen, el orden es importante de lo contrario no se aplicarán los valores, se aplican unas veces en el el orden en que se elige la etiqueta (una ruta que es tanto mud como grade1, que es inconsistente pero que a menudo está presente en osm, se procesará solo una vez con la primera etiqueta llamada, aquí le aconsejo que coloque "mud" para mud primero ^^)
 
-## le bloc "obstáculo"
-interdit ou pénalise en fonction d'éléments présents dans osm et listés dans le block
+## el bloque "obstáculo"
+prohíbe o penaliza según los elementos presentes en osm y enumerados en el bloque
 
 ## el bloque "penalty_transition"
-ne présente pas d'intérêt pour notre use (voir doc dans le fichier routing.xml d'OsmAnd)
+no es de interés para nuestro uso (ver documento en el archivo routing.xml de OsmAnd)
