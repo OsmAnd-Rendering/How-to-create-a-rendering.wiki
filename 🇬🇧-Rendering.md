@@ -130,7 +130,7 @@ where each icon allows in the latest versions of OsmAnd to load the route (here 
 
 this is where you choose from the icons **imposed** by OsmAnd and available [here](https://github.com/osmandapp/OsmAnd-resources/tree/master/icons/svg)
 
-#polygon
+# polygon
 
 nothing special if you have managed your "order" well (polygon in line or point in the center of the polygon)
 
