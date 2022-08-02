@@ -11,6 +11,7 @@ Quelques instructions sur :
 > - le [routage](https://github.com/OsmAnd-Rendering/How-to-create-a-rendering/wiki/%F0%9F%87%AB%F0%9F%87%B7-Routage)<br>
 #### 🇪🇸 Español
 Algunas instrucciones sobre:
-> - [Descargar e Instalar]()
+> - la [renderizar]()
+> - la [enrutamiento]()
 
 ***
